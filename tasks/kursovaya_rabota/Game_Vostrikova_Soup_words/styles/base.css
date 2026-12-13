@@ -373,7 +373,6 @@ kbd {
 }
 
 /* для адаптива */
-
 @media (max-width: 950px) {
   .header__inner {
     grid-template-columns: auto 1fr; 
@@ -414,7 +413,27 @@ kbd {
   }
 }
 
+/* адаптив для телефона (жертва логотипом) */
+@media (max-width: 500px) {
+  .logo {
+    display: none; 
+  }
 
+  .header__inner {
+    display: flex; 
+    justify-content: center;
+    padding: 0.8rem 0.5rem;
+  }
+
+  .nav__list {
+    gap: 0.2rem;
+  }
+
+  .nav__link {
+    padding: 0.25rem 0.6rem;
+    font-size: var(--fs-s);
+  }
+}
 /*  для визуального скрытия элементов */
 .visually-hidden {
   position: absolute;

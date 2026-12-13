@@ -1,0 +1,421 @@
+/* страница с рейтингом */
+/* общая сетка страницы */
+.results {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 4.2rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-areas:
+    "fame fame"
+    "side receipt";
+  align-items: start;
+  gap: 2.8rem 4rem;
+}
+
+.results__side {
+  grid-area: side;
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1.2rem;
+}
+
+/* чек */
+.receipt {
+  grid-area: receipt;
+  position: relative;
+  padding: 1.8rem 1.6rem 2.4rem;
+  font-family: var(--font-label);
+  background: #fffef9;
+  /* тень повторяет зубчатые края чека */
+  filter: drop-shadow(6px 6px 0 var(--ink));
+  transform: rotate(1.4deg);
+  animation: print 0.7s ease-out;
+}
+
+/* зубчатый отрыв снизу */
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+  background: linear-gradient(135deg, #fffef9 50%, transparent 50%) 0 0 / 16px 12px,
+    linear-gradient(225deg, #fffef9 50%, transparent 50%) 0 0 / 16px 12px;
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100% 0); /* чек выезжает всерху вниз */
+  }
+  to {
+    clip-path: inset(0 0 -20px 0);
+  }
+}
+
+/* заголовок и данные чека */
+.receipt__shop {
+  text-align: center;
+  font-size: var(--fs-s);
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.receipt__title {
+  margin-top: 0.2rem;
+  text-align: center;
+  font-size: var(--fs-3xl);
+  letter-spacing: 0.25em;
+}
+
+.receipt__meta {
+  margin: 0.6rem 0 1rem;
+  padding-bottom: 0.8rem;
+  text-align: center;
+  font-size: var(--fs-s);
+  border-bottom: 2px dashed var(--ink-soft);
+}
+
+/* строки чека */
+.receipt__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.receipt__line,
+.receipt__total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.receipt__line {
+  animation: line-in 0.3s backwards;
+  animation-delay: calc(0.5s + var(--i) * 0.12s);
+}
+
+/* пунктирная линия между названием и ценой */
+.receipt__leader {
+  flex: 1;
+  border-bottom: 2px dotted var(--ink-soft);
+}
+
+.receipt__price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt__line--tip {
+  padding-left: 1.2rem;
+  font-size: var(--fs-s);
+  color: var(--dill);
+}
+
+.receipt__line--skip {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+/* итоговая сумма */
+.receipt__total {
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  border-top: 3px double var(--ink);
+}
+
+.receipt__sum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* статистика под итогом (время, точность, ошибки) */
+.receipt__facts {
+  margin: 1.2rem 0 0;
+  display: grid;
+  gap: 0.15rem;
+  font-size: var(--fs-s);
+}
+
+.receipt__fact {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt__fact dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.receipt__thanks {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-style: italic;
+  font-family: var(--font-text);
+  color: var(--ink-soft);
+}
+
+/* штамп на чеке */
+.stamp {
+  position: absolute;
+  bottom: 1.6rem;
+  right: -1.4rem;
+  padding: 0.2rem 0.7rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  border: 3px solid currentColor;
+  outline: 2px solid currentColor; /* двойная рамка */
+  outline-offset: 2px;
+  transform: rotate(-9deg); /* угол */
+  opacity: 0.88;
+  animation: stamp-in 0.35s 1.6s backwards cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.stamp--ok {
+  color: var(--dill);
+  background: rgba(219, 232, 198, 0.75);
+}
+
+.stamp--fail {
+  color: var(--tomato);
+  background: rgba(251, 229, 166, 0.75);
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg) scale(2.2); /* анимация появления штампа сверху */
+  }
+}
+
+/* кнопки */
+
+.results__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* история игрока */
+
+/* история на столе */
+.history {
+  padding: 1.4rem 1.6rem 1.6rem;
+  background: var(--napkin);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.history__title {
+  font-size: var(--fs-xl);
+  margin-bottom: 0.8rem;
+}
+
+.history__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history__item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  padding: 0.45rem 0.2rem;
+  font-family: var(--font-label);
+}
+
+/* пунктирное разделение между игроками */
+.history__item + .history__item {
+  border-top: 2px dashed var(--plate-rim);
+}
+/* последняя игра выделяется жирным шрифтом */
+.history__item:first-child {
+  font-weight: 700;
+}
+
+.history__score {
+  min-width: 5.5rem;
+  text-align: right;
+  font-weight: 700;
+}
+
+/* доска почёта */
+.board-of-fame {
+  grid-area: fame;
+  position: relative;
+  padding: 2rem 2.4rem 2.4rem;
+  color: #f2eee3;
+  background-color: #2f3b30;
+  /* Разводы мела на доске */
+  background-image: radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.07), transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(255, 255, 255, 0.05), transparent 50%);
+  border: 12px solid #8a5a35;
+  outline: 3px solid var(--ink);
+  box-shadow: inset 0 0 0 3px var(--ink), 10px 10px 0 var(--ink);
+}
+
+/* шнурок над рамкой */
+.board-of-fame::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 15px);
+  left: 50%;
+  width: 200px;
+  height: 36px;
+  translate: -50% 0;
+  background: linear-gradient(
+      to bottom right,
+      transparent calc(50% - 2px),
+      var(--ink) calc(50% - 2px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    )
+    left / 50% 100% no-repeat,
+    linear-gradient(
+      to bottom left,
+      transparent calc(50% - 2px),
+      var(--ink) calc(50% - 2px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    )
+    right / 50% 100% no-repeat;
+}
+
+/* шляпка гвоздя */
+.board-of-fame::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 15px + 36px - 8px);
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  translate: -50% 0;
+  background: var(--frost);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+.board-of-fame__title {
+  font-size: var(--fs-3xl);
+  text-align: center;
+  color: var(--pasta);
+}
+
+.board-of-fame__subtitle {
+  margin-bottom: 1.6rem;
+  text-align: center;
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+/* список мелом в 2 колонки */
+.board-of-fame__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 4rem;
+  column-rule: 2px dashed rgba(242, 238, 227, 0.35);
+}
+
+.board-of-fame__row {
+  break-inside: avoid;
+  margin-bottom: 0.75rem;
+  display: grid;
+  grid-template-columns: 2rem auto auto 1fr auto;
+  align-items: baseline;
+  gap: 0.8rem;
+  font-size: var(--fs-l);
+  animation: chalk-in 0.4s backwards;
+  animation-delay: calc(var(--i) * 0.07s);
+}
+
+.board-of-fame__place {
+  font-family: var(--font-display);
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.board-of-fame__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.board-of-fame__dishes {
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  color: var(--pasta-light);
+  opacity: 0.8;
+}
+
+.board-of-fame__leader {
+  border-bottom: 2px dotted rgba(242, 238, 227, 0.5);
+}
+
+.board-of-fame__score {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* первые 3 места и текущий выделены жирным */
+.board-of-fame__row:nth-child(-n + 3) .board-of-fame__place {
+  color: var(--pasta);
+  opacity: 1;
+}
+
+.board-of-fame__row--me {
+  color: var(--pasta);
+}
+
+.board-of-fame__row--me .board-of-fame__name::after {
+  content: " · вы";
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  font-weight: 500;
+}
+
+.board-of-fame__empty {
+  text-align: center;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+@keyframes chalk-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+/* адаптив */
+@media (max-width: 900px) {
+  .results {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "fame" "receipt" "side";
+  }
+
+  .receipt {
+    width: min(420px, 100%);
+    justify-self: center;
+  }
+
+  .board-of-fame__list {
+    columns: 1;
+  }
+}

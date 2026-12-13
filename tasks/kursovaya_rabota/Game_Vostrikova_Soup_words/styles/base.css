@@ -1,0 +1,426 @@
+/* общие стили всех страниц: палитра, типографика, шапка, подвал, кнопки, модальное окно */
+/* подключение шрифтов */
+@import url("fonts.css");
+
+/* переменные */
+:root {
+  /* палитра различных цветов */
+  --ink: #3a2418;
+  --ink-soft: #6b4a37;
+  --cream: #fbf4e4;
+  --napkin: #fffaf0;
+  --plate: #fffdf8;
+  --plate-rim: #e6dccb;
+  --tomato: #c4432b;
+  --tomato-dark: #8f2a18;
+  --soup: #b9462c;
+  --soup-deep: #8e301d;
+  --pasta: #f3cd6d;
+  --pasta-light: #fbe5a6;
+  --pasta-dark: #c99632;
+  --dill: #4f7134;
+  --dill-light: #dbe8c6;
+  --carrot: #e47f32;
+  --frost: #6f8796;
+  --cloth: rgba(196, 67, 43, 0.16);
+
+  /* модульная шкала 1.25 */
+  --fs-xs: 0.8rem;
+  --fs-s: 0.9rem;
+  --fs-m: 1rem;
+  --fs-l: 1.25rem;
+  --fs-xl: 1.563rem;
+  --fs-2xl: 1.953rem;
+  --fs-3xl: 2.441rem;
+  --fs-hero: 4.768rem;
+
+  --font-display: "Comfortaa", "Trebuchet MS", sans-serif;
+  --font-text: "Alegreya", Georgia, serif;
+  --font-label: "Alegreya Sans SC", "Trebuchet MS", sans-serif;
+
+  --shadow-hard: 4px 4px 0 var(--ink);
+  --radius: 4px;
+  --page-width: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 17px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-text);
+  font-size: var(--fs-m);
+  line-height: 1.5;
+  color: var(--ink);
+  /* создание скатерти в клеточку */
+  background-color: #f7eedd;
+  background-image: linear-gradient(90deg, var(--cloth) 50%, transparent 50%),
+    linear-gradient(var(--cloth) 50%, transparent 50%);
+  background-size: 56px 56px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--tomato-dark);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  font-family: var(--font-label);
+  font-size: 0.85em;
+  font-weight: 700;
+  text-align: center;
+  background: var(--napkin);
+  border: 2px solid var(--ink);
+  border-bottom-width: 4px;
+  border-radius: var(--radius);
+}
+
+/* шапка */
+
+.header {
+  background: var(--napkin);
+  border-bottom: 3px solid var(--ink);
+  position: relative;
+  z-index: 5;
+}
+
+/* Вывеска: логотип посередине, слева девиз заведения, справа навигация */
+.header__inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header__tagline {
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--tomato);
+}
+
+/* логотип: тарелка с паром */
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+/* тарелка */
+.logo__mark {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  margin-top: 12px;
+  background: var(--soup);
+  border: 3px solid var(--ink);
+  border-top-width: 4px;
+  border-radius: 0 0 22px 22px;
+}
+
+/* Пар над тарелкой */
+.logo__mark::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 12px;
+  width: 6px;
+  height: 11px;
+  border-left: 2px solid var(--ink-soft);
+  border-radius: 50%;
+  animation: steam 2.4s ease-in-out infinite;
+}
+
+@keyframes steam {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-3px) scaleX(-1);
+    opacity: 0.4;
+  }
+}
+
+/* ссылки */
+.nav__list {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav {
+  justify-self: end;
+}
+
+.nav__link {
+  display: block;
+  padding: 0.25rem 0.8rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+}
+
+.nav__link:hover {
+  border-color: var(--ink);
+}
+
+.nav__link--active {
+  background: var(--pasta);
+  border-color: var(--ink);
+}
+
+/* подвал */
+.footer {
+  margin-top: auto;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+}
+
+/* подпись подвала по центру */
+.footer__inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 1rem 1.5rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  text-align: center;
+}
+
+.footer__author {
+  font-family: var(--font-display);
+  font-size: var(--fs-m);
+  font-weight: 700;
+  color: var(--pasta);
+}
+
+/* кнопки в игре */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.3rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-m);
+  font-weight: 700;
+  color: var(--napkin);
+  text-decoration: none;
+  background: var(--tomato);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.08s, box-shadow 0.08s;
+}
+
+.button:hover {
+  background: var(--tomato-dark);
+}
+
+/* при нажатии анимация вдавливания в стол */
+.button:active {
+  transform: translate(3px, 3px);
+  box-shadow: inset 0 3px 5px rgba(58, 36, 24, 0.3);
+}
+
+/* фокусировка для клавиатуры */
+.button:focus-visible {
+  outline: 3px dashed var(--carrot);
+  outline-offset: 3px;
+}
+
+/* неактивная кнопка */
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button--ghost {
+  color: var(--ink);
+  background: var(--napkin);
+}
+
+.button--ghost:hover {
+  background: var(--pasta-light);
+}
+
+/* модификатор предупреждающей кнопки (кнопка досрочного завершения игры) */
+.button--danger {
+  color: var(--ink);
+  background: var(--pasta);
+}
+
+.button--danger:hover {
+  background: var(--carrot);
+}
+
+/* модальнео окно для карточки с инструкцией перед раундом */
+.modal {
+  width: min(560px, calc(100vw - 2rem));
+  padding: 0;
+  color: var(--ink);
+  background: var(--napkin);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.modal[open] {
+  animation: modal-drop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.modal::backdrop {
+  background: rgba(58, 36, 24, 0.55);
+}
+
+.modal__label {
+  padding: 0.4rem 1.5rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--napkin);
+  background: var(--tomato);
+  border-bottom: 3px solid var(--ink);
+}
+
+.modal__title {
+  padding: 1.2rem 1.5rem 0.4rem;
+  font-size: var(--fs-2xl);
+}
+
+.modal__content {
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.modal__list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.modal__list li::marker {
+  content: "◦  ";
+  color: var(--tomato);
+  font-weight: 700;
+}
+
+.modal__actions {
+  padding: 1.3rem 1.5rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@keyframes modal-drop {
+  from {
+    transform: translateY(-40px) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+/* для адаптива */
+
+@media (max-width: 950px) {
+  .header__inner {
+    grid-template-columns: auto 1fr; 
+    grid-template-areas: "logo nav"; 
+    align-items: center;
+    padding: 0.6rem 1.5rem;
+  }
+
+  .header__tagline {
+    display: none; 
+  }
+
+  .logo {
+    grid-area: logo;
+    flex-direction: row;
+    gap: 0.4rem;
+    font-size: var(--fs-m);
+  }
+
+  .logo__mark {
+    margin-top: 0; 
+    width: 30px;
+    height: 16px;
+  }
+
+  .nav {
+    grid-area: nav;
+    justify-self: end;
+  }
+
+  .nav__list {
+    gap: 0.2rem; 
+  }
+
+  .nav__link {
+    padding: 0.25rem 0.5rem;
+    font-size: var(--fs-s);
+  }
+}
+
+
+/*  для визуального скрытия элементов */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

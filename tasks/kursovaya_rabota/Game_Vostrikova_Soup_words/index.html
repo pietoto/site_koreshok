@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Словесный суп - заставка</title>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/index.css">
+  </head>
+  <body>
+    <!-- шапка сайта -->
+    <header class="header">
+      <div class="header__inner">
+        <p class="header__tagline">Игра в слова</p>
+        <a class="logo" href="index.html" aria-label="Словесный суп - на заставку">
+          <span class="logo__mark"></span>
+          Словесный суп
+        </a>
+        <nav class="nav" aria-label="Основное меню">
+          <ul class="nav__list">
+
+            <!-- кнопки для обычных пользователей -->
+            <li><a class="nav__link nav__link--active" href="index.html">Заставка</a></li>
+            <li><a class="nav__link" href="pages/rating.html">Рейтинг</a></li>
+
+            <!-- кнопки для режима преподавателя -->
+            <li><a class="nav__link" href="pages/game.html?level=1">I</a></li>
+            <li><a class="nav__link" href="pages/game.html?level=2">II</a></li>
+            <li><a class="nav__link" href="pages/game.html?level=3">III</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="intro">
+      <section class="intro__welcome">
+        <h1 class="intro__title" aria-label="Словесный суп">Словесный суп</h1>
+        <p class="intro__lead">
+          В кастрюле перемешались бароны и баронессы, телята и жеребята, а в рассказ про утят кто-то накрошил биржевые сводки. Разберите суп по ложкам, пока он не остыл.
+        </p>
+      </section>
+
+      <section class="menu" aria-labelledby="menu-title">
+        <h2 class="menu__title" id="menu-title">Меню</h2>
+        <ol class="menu__list">
+          <li class="menu__item">
+            <span class="menu__course">Закуска</span>
+            <span class="menu__leader" aria-hidden="true"></span>
+            <span class="menu__control">тянуть мышью</span>
+            <span class="menu__dish">Спагетти судьбы</span>
+            <p class="menu__desc">
+              Протяните макаронину от слова к его паре: барон к баронессе, корова к телёнку. В последнем раунде пары превращаются в тройки.
+            </p>
+          </li>
+          <li class="menu__item">
+            <span class="menu__course">Первое</span>
+            <span class="menu__leader" aria-hidden="true"></span>
+            <span class="menu__control">мышь и двойной клик</span>
+            <span class="menu__dish">Разлить по мискам</span>
+            <p class="menu__desc">
+              Слова тонут в кастрюле всё быстрее. Перетащите каждое в свою миску, а чужие слова выловите двойным щелчком, пока они не ушли на дно.
+            </p>
+          </li>
+          <li class="menu__item">
+            <span class="menu__course">Десерт</span>
+            <span class="menu__leader" aria-hidden="true"></span>
+            <span class="menu__control">мышь и клавиши</span>
+            <span class="menu__dish">Выловить лишнее</span>
+            <p class="menu__desc">
+              В рассказ вкраплены чужие фразы. Отметьте все их слова и нажмите «Проверка»: суп кипит, и буквы начинают дрожать.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="intro__table">
+        <figure class="plate">
+          <div class="plate__rim">
+            <div class="plate__soup" aria-hidden="true"></div>
+          </div>
+          <figcaption class="plate__caption">Помешайте суп курсором</figcaption>
+        </figure>
+
+        <form class="login" novalidate>
+          <label class="login__label" for="player-name">Представьтесь</label>
+          <input
+            class="login__input"
+            id="player-name"
+            name="name"
+            type="text"
+            maxlength="18"
+            autocomplete="nickname"
+            placeholder="Имя повара"
+            required
+          />
+          <p class="login__error" aria-live="polite"></p>
+          <p class="login__known" hidden></p>
+          <button class="button login__submit" type="submit">К столу</button>
+        </form>
+      </div>
+
+      <aside class="note" aria-label="Как считаются очки">
+        <h2 class="note__title">Счёт за обед</h2>
+        <ul class="note__list">
+          <li>Верный ответ приносит очки, ошибка их отнимает. Ставки растут с каждым блюдом.</li>
+          <li>Оставшиеся секунды превращаются в чаевые: бонус за скорость.</li>
+          <li>Если суп остыл или ошибок слишком много, блюдо придётся готовить заново.</li>
+          <li>Следующее блюдо подают только после того, как доедено предыдущее.</li>
+          <li>Завершить уровень можно в любой момент кнопкой или клавишей <kbd>Esc</kbd>.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span class="footer__author">Вострикова Татьяна Ивановна</span>
+        <span>Курсовая работа «Вёрстка и прототипирование сайтов», СПбПУ - 2026</span>
+      </div>
+    </footer>
+
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/storage.js"></script>
+    <script src="scripts/intro.js"></script>
+  </body>
+</html>

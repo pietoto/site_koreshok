@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Словесный суп - игра</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles/base.css" />
+    <link rel="stylesheet" href="../styles/game.css" />
+  </head>
+  <body>
+
+    <!-- шапка сайта -->
+    <header class="header">
+      <div class="header__inner">
+        <p class="header__tagline">Игра в слова</p>
+        <a class="logo" href="../index.html" aria-label="Словесный суп - на заставку">
+          <span class="logo__mark"></span>
+          Словесный суп
+        </a>
+        <nav class="nav" aria-label="Основное меню">
+          <ul class="nav__list">
+
+            <!-- кнопки для обычных пользователей -->
+            <li><a class="nav__link" href="../index.html">Заставка</a></li>
+            <li><a class="nav__link" href="rating.html">Рейтинг</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="game">
+      <aside class="hud" aria-label="Состояние игры">
+        <p class="hud__player">
+          <span class="hud__caption">Готовит повар</span>
+          <span class="hud__player-name"></span>
+        </p>
+        <!-- первая игра. чек слева -->
+        <div class="hud__dish">
+          <span class="hud__caption">Блюдо <span class="hud__level-num">1</span> из 3</span>
+          <span class="hud__title">Спагетти судьбы</span>
+        </div>
+        <ol class="hud__courses" aria-label="Пройденные блюда"></ol>
+        <div class="hud__gauges">
+          <dl class="hud__stats">
+            <div class="hud__stat">
+              <dt class="hud__caption">Раунд</dt>
+              <dd class="hud__value hud__round">1/4</dd>
+            </div>
+            <div class="hud__stat">
+              <dt class="hud__caption">Очки</dt>
+              <dd class="hud__value hud__score">0</dd>
+            </div>
+            <div class="hud__stat">
+              <dt class="hud__caption">Ошибки</dt>
+              <dd class="hud__value hud__errors">0/5</dd>
+            </div>
+            <div class="hud__stat">
+              <dt class="hud__caption">Время</dt>
+              <dd class="hud__value hud__time">0</dd>
+            </div>
+          </dl>
+          <!-- термометр -->
+          <div class="thermo" aria-hidden="true">
+            <span class="thermo__tube"><span class="thermo__fill"></span></span>
+            <span class="thermo__bulb"></span>
+          </div>
+        </div>
+        <button class="button button--danger hud__quit" type="button">
+          Завершить уровень <kbd>Esc</kbd>
+        </button>
+      </aside>
+
+      <!-- игровой стол -->
+      <div class="game__table">
+        <div class="task">
+          <span class="task__label">Заказ</span>
+          <p class="task__text" aria-live="polite"></p>
+          <div class="task__tools"></div>
+        </div>
+
+        <section class="stage" aria-label="Игровое поле"></section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span class="footer__author">Вострикова Татьяна Ивановна</span>
+        <span>Курсовая работа «Вёрстка и прототипирование сайтов», СПбПУ - 2026</span>
+      </div>
+    </footer>
+
+    <!-- модальное окно -->
+    <dialog class="modal">
+      <p class="modal__label"></p>
+      <h2 class="modal__title"></h2>
+      <div class="modal__content"></div>
+      <div class="modal__actions"></div>
+    </dialog>
+
+    <script src="../scripts/utils.js"></script>
+    <script src="../scripts/lexicon.js"></script>
+    <script src="../scripts/storage.js"></script>
+    <script src="../scripts/game.js"></script>
+    <script src="../scripts/level-pairs.js"></script>
+    <script src="../scripts/level-bowls.js"></script>
+    <script src="../scripts/level-text.js"></script>
+  </body>
+</html>

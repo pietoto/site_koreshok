@@ -1,0 +1,371 @@
+/* стили для сервировки стола. Вывеска сверху, тарелка, карточка гостя и менюшки справа и слева */
+.intro {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) minmax(0, 0.8fr);
+  grid-template-areas:
+    "welcome welcome welcome"
+    "menu table note";
+  align-items: start;
+  gap: 2rem 2.6rem;
+}
+
+/* вывеска с названием */
+.intro__welcome {
+  grid-area: welcome;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+/* заголовок из букв-макарошек */
+.intro__title {
+  font-size: var(--fs-hero);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--pasta);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--tomato);
+}
+
+/* стиль для каждой отдельной буквы */
+.intro__letter {
+  display: inline-block;
+  animation: bob 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.23s);
+  transition: transform 0.2s;
+}
+
+/* замирание буквы при наведении */
+.intro__letter:hover {
+  animation-play-state: paused;
+  transform: rotate(-14deg) scale(1.15);
+}
+
+/* перенос строго по границам слов (не разрывает) */
+.intro__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* аниманиция покачивания */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-7px) rotate(3deg);
+  }
+}
+
+/* подзаголовок на экране (белая салфетка) */
+.intro__lead {
+  max-width: 40em;
+  padding: 0.6rem 1.4rem;
+  font-size: var(--fs-l);
+  line-height: 1.45;
+  background: var(--napkin);
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+
+/* центр стола: суп и карточка игрока */
+.intro__table {
+  grid-area: table;
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+}
+
+/* контейнер под тарелку */
+.plate {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+/* тарелка */
+.plate__rim {
+  position: relative;
+  width: min(400px, 100%);
+  aspect-ratio: 1;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--plate) 60%, var(--plate-rim) 61%, #fff 72%);
+  box-shadow: 10px 10px 0 rgba(58, 36, 24, 0.85);
+}
+
+/* суп внутри тарелки */
+.plate__soup {
+  position: absolute;
+  inset: 14%;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #d96a45 0%, var(--soup) 45%, var(--soup-deep) 100%);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* стиль букв в супе */
+.plate__letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pasta);
+  -webkit-text-stroke: 1.5px var(--soup-deep);
+  paint-order: stroke fill;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* помешайте суп курсором */
+.plate__caption {
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  color: var(--ink-soft);
+  background: var(--napkin);
+  padding: 0.1rem 0.7rem;
+  border: 2px solid var(--ink);
+}
+
+/* карточка для регистрации пользователя */
+.login {
+  width: min(360px, 100%);
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.6rem 1.6rem 1.4rem;
+  background: var(--napkin);
+  border: 3px solid var(--ink);
+  text-align: center;
+}
+
+/* пунктирный сгиб */
+.login::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  right: 0.55rem;
+  border-top: 3px dashed var(--plate-rim);
+}
+
+/* стиль для надписи Представьтесь */
+.login__label {
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  font-weight: 700;
+}
+
+/* ввод имени */
+.login__input {
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  text-align: center;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.login__input:focus {
+  background: var(--pasta-light);
+}
+
+.login__input--invalid {
+  border-color: var(--tomato);
+  animation: shake 0.35s;
+}
+
+.login__error {
+  min-height: 1.5em;
+  font-style: italic;
+  color: var(--tomato-dark);
+}
+
+.login__error:empty {
+  min-height: 0;
+}
+
+/* сообщение для игрока, который уже сыграл хотя бы 1 игру */
+.login__known {
+  font-family: var(--font-label);
+  color: var(--dill);
+}
+
+/* кнопка старта */
+.login__submit {
+  justify-self: center;
+  margin-top: 0.4rem;
+  min-width: 60%;
+}
+
+/* анимация для некорректного ввода имени */
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+/* меню уровней слева */
+.menu {
+  grid-area: menu;
+  margin-top: 1rem;
+  padding: 1.8rem 1.8rem 2rem;
+  background: var(--napkin);
+  border: 3px solid var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: -10px;
+  transform: rotate(-0.8deg);
+}
+
+.menu__title {
+  font-size: var(--fs-3xl);
+  text-align: center;
+  letter-spacing: 0.2em;
+}
+
+.menu__list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.3rem;
+}
+
+/* строка одного блюда. сетка из колонок: название курса, многоточие и вид управления */
+.menu__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: 0.5rem;
+}
+
+/* отступы между меню */
+.menu__item + .menu__item {
+  padding-top: 1.1rem;
+  border-top: 2px dashed var(--plate-rim);
+}
+
+.menu__course {
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--tomato);
+}
+
+.menu__dish {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+/* многоточие между элементами */
+.menu__leader {
+  border-bottom: 3px dotted var(--ink-soft);
+  transform: translateY(-0.3em);
+}
+
+.menu__control {
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  font-weight: 700;
+}
+
+.menu__desc {
+  grid-column: 1 / -1;
+  margin-top: 0.2rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* записка с правилами справа */
+.note {
+  grid-area: note;
+  margin-top: 4rem;
+  padding: 1.6rem 1.5rem 1.4rem;
+  background: var(--pasta-light);
+  border: 2px solid var(--ink);
+  transform: rotate(2.4deg);
+  position: relative;
+}
+
+/* булавка */
+.note::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  background: var(--tomato);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.note__title {
+  font-size: var(--fs-l);
+  margin-bottom: 0.6rem;
+}
+
+.note__list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+/* адаптив под планшеты */
+@media (max-width: 1080px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "welcome welcome"
+      "table menu"
+      "table note";
+  }
+
+  .note {
+    margin-top: 1rem;
+  }
+}
+
+/* адаптив под телефоны */
+@media (max-width: 760px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "welcome" "table" "menu" "note";
+  }
+
+  .intro__title {
+    font-size: var(--fs-3xl);
+  }
+
+  .menu,
+  .note {
+    transform: none;
+  }
+}

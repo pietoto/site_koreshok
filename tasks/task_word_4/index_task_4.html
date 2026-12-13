@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Задание: Слова. Вариант 1</title>
+        
+        <!-- общие стили -->
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/header.css">
+        <link rel="stylesheet" href="../../css/footer.css">
+        <link rel="stylesheet" href="../../css/responsive.css">
+        
+        <!-- подключение стиля для теста -->
+        <link rel="stylesheet" href="style/style.css">
+    </head>
+    <body>
+        <!-- верхняя полоска (тёмная) -->
+        <div class="topbar">
+            <div class="container topbar_inner">
+                <span class="topbar_text">Корешок</span>
+                <span class="topbar_meta">Дневник современного читателя</span>
+            </div>
+        </div>
+
+        <!-- верхняя полоска (шапка с меню) -->
+         <header class="header">
+            <div class="container header_inner">
+                <nav class="nav" aria-label="Основная навигация">
+                    <ul class="nav_list">
+                        <li><a href="../../index.html">Главная</a></li>
+                        <li><a href="../../index.html">Рецензии</a></li>
+                        <li><a href="../../index.html">Цитаты</a></li>
+                        <li><a href="../../index.html">Список книг</a></li>
+                        <li><a href="../../index.html">Обо мне</a></li>
+                        <li><a href="../tasks.html" class="is-active">Задания</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        
+        <!-- синтаксис задания -->
+        <main class="container" style="padding: 40px 0;">
+            <div class="container">
+                <h2>Задание: Слова</h2>
+
+                <!-- блок 3 - верхний -->
+                <div id="block-3" class="drop-zone zone-top">
+                    <span class="zone-label">3</span>
+                    <div id="sortable-container" class="words-container">
+                    </div>
+                </div>
+
+                <div class="middle-section">
+                    <!-- блок 2 - левый -->
+                    <div id="block-2" class="drop-zone zone-drag">
+                        <span class="zone-label">2</span>
+                    </div>
+
+                    <!-- блок 1 - правый -->
+                    <div id="block-1" class="drop-zone zone-input">
+                        <span class="zone-label">1</span>
+                        <div class="input-group">
+                            <input type="text" id="input-text" value="лес - бочка - 20 - бык - крик - 3 - Бок">
+                            <button id="btn-parse">Разобрать</button>
+                        </div>
+                        <div id="output-box" class="output-box"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script src="script/script.js"></script>
+    </body>
+</html>

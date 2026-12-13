@@ -1,0 +1,914 @@
+/* Страница игры: тикет заказа с состоянием, строка задания и поля трёх уровней */
+
+/* Слева стоит тикет заказа с состоянием игры, справа стол с заданием и игровым полем */
+.game {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.6rem 1.5rem 3rem;
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  align-items: start;
+  gap: 1.8rem;
+}
+
+.game__table {
+  display: grid;
+  gap: 1.2rem;
+  min-width: 0;
+}
+
+/* ---------- Тикет заказа: панель состояния ---------- */
+
+.hud {
+  position: sticky;
+  top: 1rem;
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem 1.3rem;
+  background: var(--napkin);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+}
+
+/* Корешок тикета: перфорация сверху */
+.hud::before {
+  content: "";
+  position: absolute;
+  top: 3.6rem;
+  left: 0;
+  right: 0;
+  border-top: 3px dashed var(--plate-rim);
+}
+
+.hud__player {
+  display: grid;
+  justify-items: center;
+  line-height: 1.2;
+}
+
+.hud__player .hud__caption {
+  color: var(--tomato);
+}
+
+.hud__player-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.hud__dish {
+  display: grid;
+  margin-top: 0.4rem;
+}
+
+.hud__caption {
+  font-family: var(--font-label);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.hud__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hud__courses {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Пройденные блюда отмечены колечками макарон */
+.hud__course {
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  border: 2px dashed var(--ink-soft);
+  border-radius: 50%;
+}
+
+.hud__course--current {
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--pasta-light);
+}
+
+.hud__course--done {
+  border: 3px solid var(--ink);
+  background: var(--pasta);
+}
+
+/* Показатели столбиком, рядом вертикальный термометр */
+.hud__gauges {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  border-top: 3px double var(--ink);
+}
+
+.hud__stats {
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* Строка как в счёте: «Очки ······ 120» */
+.hud__stat {
+  display: grid;
+  grid-template-columns: auto minmax(0.5rem, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.hud__stat::after {
+  content: "";
+  order: 1;
+  border-bottom: 2px dotted var(--ink-soft);
+}
+
+.hud__stat .hud__caption {
+  font-size: var(--fs-s);
+}
+
+.hud__value {
+  order: 2;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__quit {
+  width: 100%;
+  padding-inline: 0.6rem;
+  font-size: var(--fs-s);
+}
+
+.hud__quit kbd {
+  font-size: var(--fs-xs);
+}
+
+/* Таймер-термометр: столбик опускается и холодеет вместе с супом */
+.thermo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  --heat: 1;
+  --mercury: color-mix(in srgb, var(--tomato) calc(var(--heat) * 100%), var(--frost));
+}
+
+.thermo__tube {
+  flex: 1;
+  width: 14px;
+  min-height: 100px;
+  margin-bottom: -4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  /* Деления шкалы */
+  background-image: repeating-linear-gradient(transparent 0 11px, var(--plate-rim) 11px 13px);
+}
+
+.thermo__fill {
+  display: block;
+  width: 100%;
+  height: calc(var(--heat) * 100%);
+  background: var(--mercury);
+  transition: height 0.1s linear;
+}
+
+.thermo__bulb {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background: var(--mercury);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+.thermo--cold .thermo__bulb {
+  animation: shiver 0.3s infinite;
+}
+
+@keyframes shiver {
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+/* ---------- Задание: строка заказа над столом ---------- */
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 3.4rem;
+  padding: 0.5rem 1rem 0.5rem 0;
+  background: var(--napkin);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.task__label {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  margin: -0.5rem 0;
+  padding: 0 0.9rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--napkin);
+  background: var(--tomato);
+  border-right: 2px solid var(--ink);
+}
+
+.task__text {
+  flex: 1;
+  font-size: var(--fs-l);
+  font-weight: 700;
+}
+
+.task__text--fresh {
+  animation: task-in 0.45s ease-out;
+}
+
+@keyframes task-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+.task__tools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sieve {
+  padding: 0.3rem 0.8rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  background: var(--pasta-light);
+  border: 2px solid var(--ink);
+}
+
+/* ---------- Сцена ---------- */
+
+.stage {
+  position: relative;
+  min-height: 480px;
+}
+
+.stage--oops::after,
+.stage--done::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  border: 4px solid var(--tomato);
+  animation: flash 0.5s ease-out forwards;
+}
+
+.stage--done::after {
+  border-color: var(--dill);
+  animation-duration: 1s;
+}
+
+@keyframes flash {
+  to {
+    opacity: 0;
+    transform: scale(1.01);
+  }
+}
+
+/* Слово-макаронина: общий вид для досок, кастрюли и мисок */
+.word,
+.drop__word,
+.bowl__word {
+  display: inline-block;
+  padding: 0.3rem 0.85rem 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+  background: var(--pasta);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 3px 3px 0 var(--ink);
+  user-select: none;
+}
+
+/* ---------- Уровень I: тарелка с колонками слов ---------- */
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6rem;
+  padding: 2rem 4.5rem 2.6rem;
+  border: 3px solid var(--ink);
+  border-radius: 40px;
+  background: radial-gradient(
+    ellipse at 40% 30%,
+    #d0603c 0%,
+    var(--soup) 50%,
+    var(--soup-deep) 100%
+  );
+  /* Широкий фарфоровый бортик тарелки */
+  box-shadow: inset 0 0 0 14px var(--plate), inset 0 0 0 17px var(--ink), 8px 8px 0 var(--ink);
+}
+
+.board--cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4.5rem;
+}
+
+.board__column {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.board__head {
+  padding: 0.1rem 0.8rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-m);
+  color: var(--ink);
+  background: var(--napkin);
+  border: 2px solid var(--ink);
+}
+
+.board__words {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  justify-items: center;
+  gap: 1.05rem;
+}
+
+.board .word {
+  font-size: var(--fs-l);
+  transform: translateX(var(--shift)) rotate(var(--tilt));
+  cursor: grab;
+  touch-action: none;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.15s, background-color 0.15s;
+  animation: word-in 0.5s backwards cubic-bezier(0.2, 1.5, 0.4, 1);
+  animation-delay: var(--delay);
+}
+
+.board .word:hover {
+  background: var(--pasta-light);
+  transform: translateX(var(--shift)) rotate(0) scale(1.06);
+}
+
+.board .word--active,
+.board .word--target {
+  background: var(--pasta-light);
+  outline: 3px dashed var(--napkin);
+  outline-offset: 3px;
+}
+
+.board .word--linked {
+  background: var(--dill-light);
+  box-shadow: 3px 3px 0 var(--dill);
+  border-color: var(--dill);
+}
+
+.board .word--wrong {
+  background: #f4b8a6;
+  animation: shake 0.4s;
+}
+
+.board .word--busy {
+  animation: shake 0.3s;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) rotate(-12deg);
+  }
+}
+
+@keyframes shake {
+  25% {
+    translate: -5px 0;
+  }
+  50% {
+    translate: 4px 0;
+  }
+  75% {
+    translate: -2px 0;
+  }
+}
+
+.board__noodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.noodle path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.noodle__edge {
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+
+.noodle__body {
+  stroke: var(--pasta);
+  stroke-width: 5;
+}
+
+.noodle--draft .noodle__body {
+  stroke: var(--pasta-light);
+}
+
+/* Верная макаронина «укладывается» от начала к концу */
+.noodle--cooked path {
+  stroke-dasharray: 1;
+  animation: lay 0.35s ease-out;
+}
+
+.noodle--burnt .noodle__body {
+  stroke: var(--tomato);
+}
+
+.noodle--burnt {
+  animation: shake 0.3s 2, fade 0.6s forwards;
+}
+
+@keyframes lay {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Уровень II: кастрюля и миски ---------- */
+
+.arena {
+  position: relative;
+  height: 520px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  overflow: hidden;
+  padding: 0 0.5rem;
+}
+
+.pot {
+  position: relative;
+  margin: 56px 26px 10px;
+  border: 3px solid var(--ink);
+  border-top-width: 8px;
+  border-radius: 0 0 34px 34px;
+  background: linear-gradient(90deg, #8b9aa3, #c9d2d7 30%, #9aa8b0 70%, #74838c);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.pot__handle {
+  position: absolute;
+  top: 18px;
+  width: 26px;
+  height: 18px;
+  background: var(--ink);
+  border-radius: 4px;
+}
+
+.pot__handle--left {
+  right: 100%;
+}
+
+.pot__handle--right {
+  left: 100%;
+}
+
+.pot__soup {
+  position: absolute;
+  inset: 10px 12px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 0 0 26px 26px;
+  background: linear-gradient(rgba(255, 220, 170, 0.35), transparent 26px),
+    radial-gradient(ellipse at 50% 0%, #d7643d, var(--soup) 55%, var(--soup-deep));
+}
+
+.drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+
+.drop__word {
+  font-size: var(--fs-l);
+  animation: sway var(--sway) ease-in-out infinite alternate;
+}
+
+.drop--held {
+  z-index: 10;
+  cursor: grabbing;
+}
+
+.drop--held .drop__word {
+  animation: none;
+  background: var(--pasta-light);
+  scale: 1.1;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.drop--bounce .drop__word {
+  background: #f4b8a6;
+  animation: shake 0.4s;
+}
+
+.drop--sunk .drop__word {
+  animation: sink 0.6s forwards;
+}
+
+.drop--fished .drop__word {
+  animation: fished 0.55s forwards;
+}
+
+@keyframes sway {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+
+@keyframes sink {
+  to {
+    opacity: 0;
+    translate: 0 30px;
+    scale: 0.6;
+    filter: blur(2px);
+  }
+}
+
+@keyframes fished {
+  30% {
+    scale: 1.25;
+    background: var(--dill-light);
+  }
+  to {
+    opacity: 0;
+    translate: 0 -90px;
+    rotate: 25deg;
+  }
+}
+
+.arena__bowls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 1.5rem 0;
+}
+
+/* Миска: широкий ободок с надписью и глубокое дно */
+.bowl {
+  flex: 1;
+  max-height: 150px;
+  display: flex;
+  flex-direction: column;
+  background: var(--plate);
+  border: 3px solid var(--ink);
+  border-radius: 0 0 50% 50% / 0 0 46% 46%;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.bowl__label {
+  padding: 0.25rem 1rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  text-align: center;
+  background: var(--pasta-light);
+  border-bottom: 3px solid var(--ink);
+}
+
+.bowl__content {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 0.3rem;
+  padding: 0.5rem 1.5rem 1rem;
+}
+
+.bowl__word {
+  padding: 0.1rem 0.45rem;
+  font-size: var(--fs-xs);
+  box-shadow: 2px 2px 0 var(--ink);
+  animation: word-in 0.35s backwards;
+}
+
+.bowl--hover {
+  background: var(--pasta-light);
+  transform: scale(1.04) rotate(-1deg);
+}
+
+.bowl--splash {
+  background: var(--dill-light);
+}
+
+.bowl--reject {
+  background: #f4b8a6;
+  animation: shake 0.4s;
+}
+
+/* ---------- Уровень III: рассказ на карточке рецепта ---------- */
+
+.stage--text {
+  --boil: 0;
+}
+
+.recipe {
+  max-width: 880px;
+  margin-left: 2rem;
+  padding: 1.6rem 2.4rem 1.8rem 3.6rem;
+  background-color: var(--napkin);
+  /* Линовка карточки и красное поле слева */
+  background-image: linear-gradient(
+      90deg,
+      transparent 2.2rem,
+      var(--tomato) 2.2rem 2.35rem,
+      transparent 2.35rem
+    ),
+    repeating-linear-gradient(
+      transparent 0 calc(2.4rem - 1px),
+      var(--plate-rim) calc(2.4rem - 1px) 2.4rem
+    );
+  background-position: 0 0, 0 1.1rem;
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(-0.4deg);
+}
+
+.recipe__label {
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--tomato);
+}
+
+.recipe__title {
+  margin: 0.2rem 0 0.8rem;
+  font-size: var(--fs-2xl);
+}
+
+.recipe__text {
+  font-size: var(--fs-l);
+  line-height: 2.4rem;
+}
+
+.token {
+  display: inline-block;
+  padding: 0 0.12em;
+  line-height: 1.6;
+  border-radius: 3px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  animation: jitter var(--jitter-time) var(--jitter-delay) linear infinite alternate;
+}
+
+.token:hover {
+  background: var(--pasta-light);
+}
+
+.token--cursor {
+  outline: 2px dashed var(--dill);
+  outline-offset: 1px;
+}
+
+/* Выделение маркером цвета моркови */
+.token--selected {
+  background: linear-gradient(transparent 12%, rgba(228, 127, 50, 0.6) 12% 88%, transparent 88%);
+}
+
+.token--selected:hover {
+  background: linear-gradient(transparent 12%, rgba(228, 127, 50, 0.8) 12% 88%, transparent 88%);
+}
+
+.token--hit {
+  background: var(--dill-light);
+  box-shadow: inset 0 -3px 0 var(--dill);
+}
+
+.token--false {
+  background: #f4b8a6;
+  text-decoration: line-through 2px var(--tomato-dark);
+}
+
+.token--miss {
+  box-shadow: inset 0 -3px 0 var(--tomato);
+  color: var(--tomato-dark);
+  font-style: italic;
+}
+
+/* Дрожание от кипения: амплитуда задаётся переменной --boil */
+@keyframes jitter {
+  from {
+    translate: calc(var(--boil) * -1.4px) calc(var(--boil) * 1px);
+    rotate: calc(var(--boil) * -1.6deg);
+  }
+  to {
+    translate: calc(var(--boil) * 1.4px) calc(var(--boil) * -1.2px);
+    rotate: calc(var(--boil) * 1.6deg);
+  }
+}
+
+.recipe__hint {
+  margin-top: 1rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-s);
+  color: var(--ink-soft);
+}
+
+.report {
+  margin: 1.2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  animation: word-in 0.4s;
+}
+
+.report__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--ink);
+  background: var(--napkin);
+}
+
+.report__term {
+  font-family: var(--font-label);
+  font-weight: 700;
+}
+
+.report__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+.report__row--hit {
+  background: var(--dill-light);
+}
+
+.report__row--false {
+  background: #f4b8a6;
+}
+
+.report__row--miss {
+  background: var(--pasta-light);
+}
+
+/* ---------- Всплывающие очки ---------- */
+
+.score-pop {
+  position: fixed;
+  z-index: 100;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  pointer-events: none;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  translate: -50% 0;
+  animation: pop 0.9s ease-out forwards;
+}
+
+.score-pop--plus {
+  color: var(--dill-light);
+}
+
+.score-pop--minus {
+  color: var(--tomato);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-50px) scale(1);
+  }
+}
+
+@media (max-width: 960px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* На узком экране тикет ложится над столом, термометр остаётся вертикальным справа */
+  .hud {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .hud::before {
+    display: none;
+  }
+
+  .hud__player {
+    grid-column: 1 / -1;
+    justify-items: start;
+  }
+
+  .hud__dish {
+    margin-top: 0;
+  }
+
+  .hud__gauges {
+    grid-column: 1 / -1;
+  }
+
+  .hud__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .hud__quit {
+    grid-column: 1 / -1;
+  }
+
+  .board {
+    gap: 2rem;
+    padding: 1.6rem 2rem 2rem;
+  }
+
+  .arena {
+    grid-template-columns: 1fr;
+    height: auto;
+    grid-template-rows: 420px auto;
+  }
+
+  .bowl {
+    min-height: 120px;
+  }
+
+  .recipe {
+    margin-left: 0;
+    padding-left: 3rem;
+  }
+}

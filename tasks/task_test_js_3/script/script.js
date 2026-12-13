@@ -116,7 +116,7 @@ function shuffle(array)
 }
 
 shuffle(questions);
-
+console.log(questions);
 function render_question()
 {
     if (cur_question_index >= questions.length)

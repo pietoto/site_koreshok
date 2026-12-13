@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Словесный суп - итоги и рейтинг</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles/base.css" />
+    <link rel="stylesheet" href="../styles/rating.css" />
+  </head>
+  <body>
+    <!-- шапка сайта -->
+    <header class="header">
+      <div class="header__inner">
+        <p class="header__tagline">Игра в слова</p>
+        <a class="logo" href="../index.html" aria-label="Словесный суп - на заставку">
+          <span class="logo__mark"></span>
+          Словесный суп
+        </a>
+        <nav class="nav" aria-label="Основное меню">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="../index.html">Заставка</a></li>
+            <li><a class="nav__link nav__link--active" href="rating.html">Рейтинг</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- результаты -->
+    <main class="results">
+      <section class="board-of-fame" aria-labelledby="fame-title">
+        <h1 class="board-of-fame__title" id="fame-title">Доска почёта</h1>
+        <p class="board-of-fame__subtitle">лучший обед каждого повара</p>
+        <ol class="board-of-fame__list"></ol>
+        <p class="board-of-fame__empty" hidden>Здесь пока пусто. Станьте первым поваром!</p>
+      </section>
+
+      <div class="results__side">
+        <section class="history" aria-labelledby="history-title">
+          <h2 class="history__title" id="history-title">Ваши прошлые обеды</h2>
+          <ol class="history__list"></ol>
+        </section>
+
+        <div class="results__actions">
+          <a class="button results__again" href="game.html">Ещё порцию</a>
+          <button class="button button--ghost results__change" type="button">Сменить повара</button>
+        </div>
+      </div>
+
+      <section class="receipt" aria-labelledby="receipt-title">
+        <p class="receipt__shop">Столовая «Словесный суп»</p>
+        <h2 class="receipt__title" id="receipt-title">Счёт</h2>
+        <p class="receipt__meta"></p>
+        <ul class="receipt__lines"></ul>
+        <p class="receipt__total">
+          <span>Итого</span>
+          <span class="receipt__leader" aria-hidden="true"></span>
+          <span class="receipt__sum">0</span>
+        </p>
+        <dl class="receipt__facts"></dl>
+        <p class="receipt__thanks">Спасибо, что заглянули!</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span class="footer__author">Вострикова Татьяна Ивановна</span>
+        <span>Курсовая работа «Вёрстка и прототипирование сайтов», СПбПУ - 2026</span>
+      </div>
+    </footer>
+
+    <script src="../scripts/utils.js"></script>
+    <script src="../scripts/storage.js"></script>
+    <script src="../scripts/rating.js"></script>
+  </body>
+</html>

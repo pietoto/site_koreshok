@@ -14,7 +14,7 @@
 
 .game__table {
   display: grid;
-  gap: 1.2rem;
+  gap: 0.8rem;
   min-width: 0;
 }
 
@@ -225,7 +225,7 @@
   display: flex;
   align-items: center;
   gap: 1.2rem;
-  min-height: 3.4rem;
+  min-height: 2.8rem;
   padding: 0.5rem 1rem 0.5rem 0;
   background: var(--napkin);
   border: 2px solid var(--ink);
@@ -281,7 +281,7 @@
 
 .stage {
   position: relative;
-  min-height: 480px;
+  min-height: 380px;
 }
 
 .stage--oops::after,
@@ -490,7 +490,7 @@
 
 .arena {
   position: relative;
-  height: 520px;
+  height: 420px;
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   gap: 2.5rem;
